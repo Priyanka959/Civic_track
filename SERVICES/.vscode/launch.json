@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AI Service (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--reload",
+        "--port", "8000"
+      ],
+      "cwd": "${workspaceFolder}/ai-service",
+      "envFile": "${workspaceFolder}/ai-service/.env",
+      "python": "${workspaceFolder}/ai-service/venv/Scripts/python.exe",
+      "jinja": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Node Backend",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/server",
+      "envFile": "${workspaceFolder}/server/.env",
+      "console": "integratedTerminal",
+      "restart": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (AI + Node)",
+      "configurations": ["AI Service (FastAPI)", "Node Backend"]
+    }
+  ]
+}
